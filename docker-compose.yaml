@@ -7,6 +7,10 @@ services:
     container_name: ffc-pay-responses
     depends_on:
       - ffc-pay-responses-azurite
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
     environment:
       APPINSIGHTS_CLOUDROLE: ffc-pay-responses-local
       APPINSIGHTS_CONNECTIONSTRING: ${APPINSIGHTS_CONNECTIONSTRING}
@@ -30,6 +34,8 @@ services:
       PROCESSING_ACTIVE: ${PROCESSING_ACTIVE:-true}
   ffc-pay-responses-postgres:
     image: postgres:11.4-alpine
+    security_opt:
+      - no-new-privileges:true
     environment:
       POSTGRES_DB: ffc_pay_responses
       POSTGRES_PASSWORD: ppp
@@ -38,5 +44,7 @@ services:
   ffc-pay-responses-azurite:
     image: mcr.microsoft.com/azure-storage/azurite:3.35.0
     command: "azurite-blob --skipApiVersionCheck --skipApiVersionCheck --blobHost 0.0.0.0"
+    security_opt:
+      - no-new-privileges:true
     labels:
       com.docker.compose.pay.role: ffc-pay-responses-azurite
