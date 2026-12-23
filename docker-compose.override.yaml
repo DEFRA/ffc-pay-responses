@@ -8,11 +8,10 @@ services:
     image: ffc-pay-responses-development
     container_name: ffc-pay-responses-development
     ports:
-      - "3012:3012"
-      - "9244:9229"
+      - "127.0.0.1:3012:3012"
     volumes:
       - ./app:/home/node/app
-      - ./package.json:/home/node/package.json
+      - ./package.json:/home/node/package.json:ro
     environment:
       AZURE_STORAGE_CONNECTION_STRING: DefaultEndpointsProtocol=http;AccountName=devstoreaccount1;AccountKey=Eby8vdM02xNOcqFlqUwJPLlmEtlCDXJ1OUzFT50uSRZ6IFsuFq2UVErCz4I6tq/K1SZFPTOtr/KBHBeksoGMGw==;BlobEndpoint=http://ffc-pay-responses-azurite:10000/devstoreaccount1;
     depends_on:
@@ -20,7 +19,7 @@ services:
       
   ffc-pay-responses-postgres:
     ports:
-      - "5420:5432"
+      - "127.0.0.1:5420:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
 
@@ -28,7 +27,7 @@ services:
     volumes:
       - azurite_data:/data
     ports:
-      - "10002:10000"
+      - "127.0.0.1:10002:10000"
 
 volumes:
   azurite_data:

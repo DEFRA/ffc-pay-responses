@@ -1,6 +1,6 @@
 {
   "name": "ffc-pay-responses",
-  "version": "1.13.2",
+  "version": "1.13.3",
   "description": "FFC payment response processing",
   "homepage": "https://github.com/DEFRA/ffc-pay-responses",
   "main": "app/index.js",
@@ -10,10 +10,9 @@
     "test:watch": "jest --coverage=false --onlyChanged --watch --runInBand",
     "test:lint": "eslint",
     "test:lint:fix": "eslint --fix",
-    "test:debug": "node --inspect-brk=0.0.0.0 ./node_modules/jest/bin/jest.js --coverage=false --onlyChanged --watch --runInBand --no-cache",
     "test:sonar": "./scripts/sonar",
-    "start:watch": "nodemon --inspect=0.0.0.0 --ext js --legacy-watch app/index.js",
-    "start:debug": "nodemon --inspect-brk=0.0.0.0 --ext js --legacy-watch app/index.js",
+    "start:watch": "npm-run-all --parallel start:server:watch",
+    "start:server:watch": "node --watch-path=app --watch-path=package.json --watch-preserve-output app/index.js",
     "prepare": "node --eval \"const fs=require('fs'),cp=require('child_process');if(fs.existsSync('.git')&&!process.env.CI&&!process.env.TF_BUILD)cp.execSync('husky',{stdio:'inherit'})\""
   },
   "author": "Defra",
@@ -29,32 +28,32 @@
   ],
   "license": "OGL-UK-3.0",
   "dependencies": {
-    "@azure/identity": "4.13.3",
+    "@azure/identity": "4.14.1",
     "@azure/monitor-opentelemetry": "1.20.0",
     "@azure/service-bus": "7.9.5",
     "@azure/storage-blob": "12.31.0",
     "@hapi/hapi": "21.4.0",
-    "ffc-database": "2.0.1",
-    "ffc-pay-event-publisher": "2.0.0",
-    "ffc-pay-schemes": "1.1.1",
+    "ffc-database": "2.0.3",
+    "ffc-pay-event-publisher": "2.0.3",
+    "ffc-pay-schemes": "1.4.2",
     "hapi-pino": "13.0.0",
-    "joi": "18.2.9",
+    "joi": "18.3.2",
     "log-timestamp": "0.3.0",
     "moment": "2.31.0",
     "xml2js": "0.6.2"
   },
   "devDependencies": {
     "blipp": "4.0.2",
-    "eslint": "10.14.0",
+    "eslint": "10.16.0",
     "husky": "9.1.7",
     "jest": "30.5.2",
     "jest-junit": "17.0.0",
     "neostandard": "0.14.1",
-    "nodemon": "3.1.14"
+    "npm-run-all": "4.1.5"
   },
-  "nodemonConfig": {
-    "ignore": [
-      "**/test-output/**"
-    ]
+  "overrides": {
+    "@azure/monitor-opentelemetry": {
+      "@opentelemetry/instrumentation-http": "0.222.0"
+    }
   }
 }
